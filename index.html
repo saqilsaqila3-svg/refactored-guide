@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website List & Hitung Otomatis Cantik</title>
+    <style>
+        /* Pengaturan Latar Belakang Gambar JPG */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            /* Menggunakan file foto JPG lokal bernama latar.jpg */
+            background-image: url('One piece.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Wadah Utama Kotak Transparan Modern */
+        .container {
+            background: rgba(255, 255, 255, 0.2); /* Efek transparan */
+            backdrop-filter: blur(15px); /* Efek buram di belakang kotak */
+            -webkit-backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 100%;
+            max-width: 450px;
+            box-sizing: border-box;
+        }
+
+        /* Tulisan Judul Dibuat Tebal Kontras */
+        h2 { 
+            text-align: center; 
+            color: #ffffff; 
+            font-weight: 800; /* Super tebal */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Bayangan teks agar terbaca */
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .input-group { 
+            display: flex; 
+            flex-direction: column;
+            gap: 12px; 
+            margin-bottom: 25px; 
+        }
+
+        /* Pengaturan Input Teks & Angka */
+        input { 
+            padding: 12px; 
+            border: 2px solid rgba(255, 255, 255, 0.5); 
+            border-radius: 8px; 
+            background: rgba(255, 255, 255, 0.9);
+            font-weight: 700; /* Tulisan input tebal */
+            font-size: 15px;
+            color: #222;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #666;
+            font-weight: bold;
+        }
+
+        /* Tombol Tambah */
+        button { 
+            padding: 12px; 
+            background-color: #11998e; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-weight: 800; /* Tulisan tombol sangat tebal */
+            font-size: 16px;
+            cursor: pointer; 
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            background-color: #38ef7d;
+        }
+
+        ul { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0;
+            max-height: 250px;
+            overflow-y: auto; /* Scroll jika list terlalu panjang */
+        }
+
+        /* Tulisan Item di Dalam List */
+        li { 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 12px 15px; 
+            background: rgba(255, 255, 255, 0.85);
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-weight: 700; /* Tulisan isi list tebal */
+            color: #111;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Bagian Total Akhir */
+        .total-section { 
+            font-weight: 900; /* Tulisan total paling tebal */
+            font-size: 1.4em; 
+            margin-top: 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            background: #ffffff;
+            color: #111;
+            padding: 15px; 
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Daftar & Hitung</h2>
+        
+        <div class="input-group">
+            <input type="text" id="itemName" placeholder="Nama barang...">
+            <input type="number" id="itemAmount" placeholder="Harga / Nominal...">
+            <button onclick="tambahItem()">TAMBAH DAFTAR</button>
+        </div>
+
+        <ul id="itemList"></ul>
+
+        <div class="total-section">
+            <span>TOTAL:</span>
+            <span id="totalHitung">0</span>
+        </div>
+    </div>
+
+    <script>
+        let total = 0;
+
+        function tambahItem() {
+            const nameInput = document.getElementById('itemName');
+            const amountInput = document.getElementById('itemAmount');
+            const list = document.getElementById('itemList');
+            const totalDisplay = document.getElementById('totalHitung');
+
+            const name = nameInput.value.trim();
+            const amount = parseFloat(amountInput.value);
+
+            if (name === "" || isNaN(amount)) {
+                alert("Mohon isi nama dan jumlah angka dengan benar!");
+                return;
+            }
+
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${name.toUpperCase()}</span> <span>Rp ${amount.toLocaleString('id-ID')}</span>`;
+            list.appendChild(li);
+
+            total += amount;
+            totalDisplay.innerText = "Rp " + total.toLocaleString('id-ID');
+
+            nameInput.value = "";
+            amountInput.value = "";
+        }
+    </script>
+
+</body>
+</html>
